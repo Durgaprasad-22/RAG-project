@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+qdrant-client
+google-genai
+sentence-transformers
+pydantic-settings
+python-dotenv
+pypdf
+python-multipart
