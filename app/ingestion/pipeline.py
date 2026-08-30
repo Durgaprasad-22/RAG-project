@@ -3,8 +3,9 @@ from pathlib import Path
 from qdrant_client.models import PointStruct
 
 from app.embeddings.embedding_service import EmbeddingService
-from app.ingestion.chunker import Chunker
+#from app.ingestion.chunker import Chunker
 from app.ingestion.loaders import load_markdown
+from app.ingestion.chunker import MarkdownChunker
 from app.retrieval.vector_store import VectorStore
 
 
@@ -13,7 +14,7 @@ class IngestionPipeline:
     def __init__(
         self,
         embedding_service: EmbeddingService,
-        chunker: Chunker,
+        chunker: MarkdownChunker,
         vector_store: VectorStore,
     ):
         self.embedding_service = embedding_service
@@ -68,8 +69,18 @@ class IngestionPipeline:
             points.append(point)
 
         # 6. Store in Qdrant
-        self.vector_store.upsert(points)
 
-        print(
-            f"Stored {len(points)} points in Qdrant"
-        )
+        if points:
+
+            self.vector_store.upsert(points)
+
+            print(
+                f"Stored {len(points)} points in Qdrant"
+            )
+
+        else:
+
+            print(
+                "No chunks generated. "
+                "Skipping Qdrant upsert."
+            )

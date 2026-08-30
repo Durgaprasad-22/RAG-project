@@ -1,9 +1,10 @@
 from pathlib import Path
 
 from app.embeddings.embedding_service import EmbeddingService
-from app.ingestion.chunker import Chunker
+#from app.ingestion.chunker import Chunker
 from app.ingestion.pipeline import IngestionPipeline
 from app.retrieval.vector_store import VectorStore
+from app.ingestion.chunker import MarkdownChunker
 
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
@@ -17,15 +18,18 @@ def main():
         MODEL_NAME
     )
 
-    chunker = Chunker(
-        chunk_size=800,
-        chunk_overlap=120,
+    chunker = MarkdownChunker(
+        max_characters=800
     )
 
     vector_store = VectorStore()
 
-    vector_store.create_collection()
-    vector_store.create_payload_indexes()
+    # vector_store.create_collection()
+    # vector_store.create_payload_indexes()
+
+    #vector_store = VectorStore()
+
+    vector_store.recreate_collection()
 
     pipeline = IngestionPipeline(
         embedding_service=embedding_service,

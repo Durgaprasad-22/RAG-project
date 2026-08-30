@@ -67,3 +67,13 @@ class VectorStore:
                 field_name=field_name,
                 field_schema=field_type,
             )
+
+    def recreate_collection(self):
+
+        self.client.delete_collection(
+            collection_name=self.COLLECTION_NAME
+        )
+
+        self.create_collection()
+
+        self.create_payload_indexes()
