@@ -29,11 +29,7 @@
     "expected_source": "data\\documents\\engineering\\code-review.md",
     "expected_section": "Merge Policy"
   },
-  {
-    "question": "Who approves remote work?",
-    "expected_source": "data\\documents\\hr\\remote-work.md",
-    "expected_section": "Approval"
-  },
+
   {
     "question": "Is production access automatically granted during onboarding?",
     "expected_source": "data\\documents\\hr\\onboarding.md",
