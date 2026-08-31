@@ -1,0 +1,77 @@
+[
+  {
+    "question": "Who approves production database access?",
+    "expected_source": "data\\documents\\engineering\\database-access.md",
+    "expected_section": "Access Requirements"
+  },
+  {
+    "question": "How long can production database access remain active?",
+    "expected_source": "data\\documents\\engineering\\database-access.md",
+    "expected_section": "Access Duration"
+  },
+  {
+    "question": "Can production database credentials be shared?",
+    "expected_source": "data\\documents\\engineering\\database-access.md",
+    "expected_section": "Security"
+  },
+  {
+    "question": "What is required before production deployment?",
+    "expected_source": "data\\documents\\engineering\\deployment-guide.md",
+    "expected_section": "General"
+  },
+  {
+    "question": "Who approves a pull request?",
+    "expected_source": "data\\documents\\engineering\\code-review.md",
+    "expected_section": "Required Approvals"
+  },
+  {
+    "question": "Can developers approve their own pull requests?",
+    "expected_source": "data\\documents\\engineering\\code-review.md",
+    "expected_section": "Merge Policy"
+  },
+  {
+    "question": "Who approves remote work?",
+    "expected_source": "data\\documents\\hr\\remote-work.md",
+    "expected_section": "Approval"
+  },
+  {
+    "question": "Is production access automatically granted during onboarding?",
+    "expected_source": "data\\documents\\hr\\onboarding.md",
+    "expected_section": "Engineering Onboarding"
+  },
+  {
+    "question": "Who is responsible for preparing performance feedback?",
+    "expected_source": "data\\documents\\hr\\performance-review.md",
+    "expected_section": "Manager Responsibilities"
+  },
+  {
+    "question": "Who approves employee reimbursement?",
+    "expected_source": "data\\documents\\finance\\reimbursement.md",
+    "expected_section": "Approval"
+  },
+  {
+    "question": "Are personal expenses reimbursable?",
+    "expected_source": "data\\documents\\finance\\expense-policy.md",
+    "expected_section": "Prohibited Expenses"
+  },
+  {
+    "question": "What must be approved before business travel?",
+    "expected_source": "data\\documents\\finance\\travel-policy.md",
+    "expected_section": "Travel Approval"
+  },
+  {
+    "question": "What is the principle of least privilege?",
+    "expected_source": "data\\documents\\security\\access-control.md",
+    "expected_section": "Principle of Least Privilege"
+  },
+  {
+    "question": "How should a security incident be reported?",
+    "expected_source": "data\\documents\\security\\incident-response.md",
+    "expected_section": "Reporting"
+  },
+  {
+    "question": "Can passwords be shared with other employees?",
+    "expected_source": "data\\documents\\security\\password-policy.md",
+    "expected_section": "Credential Sharing"
+  }
+]
