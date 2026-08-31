@@ -1,9 +1,14 @@
 from app.embeddings.embedding_service import EmbeddingService
+from app.retrieval.reranker import Reranker
 from app.retrieval.retriever import Retriever
 from app.retrieval.vector_store import VectorStore
 
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+
+RERANKER_MODEL = (
+    "cross-encoder/ms-marco-MiniLM-L-6-v2"
+)
 
 
 def main():
@@ -14,24 +19,33 @@ def main():
 
     vector_store = VectorStore()
 
+    reranker = Reranker(
+        RERANKER_MODEL
+    )
+
     retriever = Retriever(
         embedding_service=embedding_service,
         vector_store=vector_store,
+        reranker=reranker,
     )
 
-    query = "What is the merge policy ?"
+    query = "Who approves production database access?"
 
     results = retriever.search(
         query=query,
+        candidate_k=10,
         top_k=5,
     )
 
     print("\nQUERY:")
     print(query)
 
-    print("\nRESULTS:\n")
+    print("\nRERANKED RESULTS:\n")
 
-    for index, result in enumerate(results, start=1):
+    for index, result in enumerate(
+        results,
+        start=1,
+    ):
 
         print("=" * 80)
 
@@ -40,15 +54,21 @@ def main():
         )
 
         print(
-            f"Score: {result.score:.4f}"
+            f"Vector score: {result.score:.4f}"
         )
 
         print(
-            f"Source: {result.metadata.get('source')}"
+            f"Rerank score: {result.rerank_score:.4f}"
         )
 
         print(
-            f"Chunk: {result.metadata.get('chunk_index')}"
+            f"Source: "
+            f"{result.metadata.get('source')}"
+        )
+
+        print(
+            f"Section: "
+            f"{result.metadata.get('section_title')}"
         )
 
         print("\nText:")
